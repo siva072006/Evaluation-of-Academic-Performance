@@ -5,9 +5,13 @@ pool:
   vmImage: 'ubuntu-latest'
 
 steps:
+- task: JavaToolInstaller@0
+  inputs:
+    versionSpec: '17'
+    jdkArchitectureOption: 'x64'
+    jdkSourceOption: 'PreInstalled'
+
 - script: |
-    sudo apt update
-    sudo apt install openjdk-11-jdk -y
-    javac *.java
-    java MainSystem
+    javac Hello.java
+    java Hello
   displayName: 'Run Java Project'
